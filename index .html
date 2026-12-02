@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Terrisec Language Solution | Interpretation & Translation</title>
+    <meta name="description" content="Professional interpretation and translation services in 80+ languages.">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+    <link rel="icon" type="image/png" href="/terrisec/favicon.png">
+    <style>
+        :root {
+            --bg: #fff;
+            --alt: #f3f6f8;
+            --ink: #14212b;
+            --mute: #53636f;
+            --pri: #3a7766;
+            --pri2: #2e6050;
+            --acc: #e5c48a;
+            --card: #fff;
+            --line: #dbe3e8;
+            --dark: #16302b;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            color-scheme: light
+        }
+
+        @media (prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #0f1a18;
+                --alt: #14231f;
+                --ink: #e8f0ed;
+                --mute: #9db5ae;
+                --pri: #5fb39d;
+                --pri2: #4a9a85;
+                --card: #182a26;
+                --line: #25403a;
+                --dark: #0a1512;
+                color-scheme: dark
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #0f1a18;
+            --alt: #14231f;
+            --ink: #e8f0ed;
+            --mute: #9db5ae;
+            --pri: #5fb39d;
+            --pri2: #4a9a85;
+            --card: #182a26;
+            --line: #25403a;
+            --dark: #0a1512;
+            color-scheme: dark
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: calc(80px + env(safe-area-inset-top, 0px))
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 400 1rem/1.65 Inter, system-ui, sans-serif
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: Fraunces, Georgia, serif;
+            line-height: 1.15;
+            margin: 0 0 .6rem
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 5.5vw, 3.8rem)
+        }
+
+        h2 {
+            font-size: clamp(1.7rem, 3.5vw, 2.5rem)
+        }
+
+        h3 {
+            font-size: 1.2rem
+        }
+
+        p {
+            margin: 0 0 1rem;
+            color: var(--mute)
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .wrap {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 0 1.25rem
+        }
+
+        section {
+            padding: 4.5rem 0
+        }
+
+        .alt {
+            background: var(--alt)
+        }
+
+        .eyebrow {
+            display: block;
+            color: var(--pri);
+            font-weight: 600;
+            font-size: .8rem;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            margin-bottom: .6rem
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--pri);
+            color: #fff;
+            font-weight: 600;
+            padding: .85rem 1.6rem;
+            border-radius: 6px;
+            border: 0;
+            cursor: pointer;
+            font: inherit;
+            font-weight: 600;
+            transition: background .2s, transform .2s
+        }
+
+        .btn:hover {
+            background: var(--pri2);
+            transform: translateY(-2px)
+        }
+
+        .btn.ghost {
+            background: transparent;
+            border: 2px solid #fff;
+            color: #fff
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: var(--bg);
+            border-bottom: 1px solid var(--line);
+            padding-top: env(safe-area-inset-top, 0px)
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            font-family: Fraunces, serif;
+            font-weight: 700;
+            font-size: 1.25rem
+        }
+
+        .lg {
+            width: 50px;
+            height: 43px;
+            flex: none
+        }
+
+        .hero .btn:not(.ghost) {
+            background: #be452b
+        }
+
+        .hero .btn:not(.ghost):hover {
+            background: #a23a23
+        }
+
+        nav ul {
+            display: flex;
+            gap: 1.8rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center
+        }
+
+        nav a:not(.btn) {
+            font-weight: 500;
+            font-size: .95rem
+        }
+
+        nav a:not(.btn):hover {
+            color: var(--pri)
+        }
+
+        .tools {
+            display: flex;
+            gap: .6rem;
+            align-items: center
+        }
+
+        #theme {
+            background: var(--alt);
+            border: 1px solid var(--line);
+            color: var(--ink);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem
+        }
+
+        #burger {
+            display: none;
+            background: none;
+            border: 0;
+            color: var(--ink);
+            font-size: 1.6rem;
+            cursor: pointer
+        }
+
+        .hero {
+            position: relative;
+            color: #fff;
+            background: linear-gradient(135deg, #16302b, #3a7766);
+            overflow: hidden;
+            padding: 6rem 0 7rem
+        }
+
+        .hero .wrap {
+            position: relative;
+            z-index: 1;
+            max-width: 1160px
+        }
+
+        .hero p {
+            color: #cfe4e6;
+            max-width: 560px;
+            font-size: 1.1rem
+        }
+
+        .hero .eyebrow {
+            color: var(--acc)
+        }
+
+        .hero .row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1.8rem
+        }
+
+        .bubble {
+            position: absolute;
+            border-radius: 50% 50% 50% 8px;
+            background: rgba(255, 255, 255, .08);
+            color: rgba(255, 255, 255, .28);
+            display: grid;
+            place-items: center;
+            font-family: Fraunces, serif;
+            font-weight: 700
+        }
+
+        .b1 {
+            width: 220px;
+            height: 200px;
+            right: 6%;
+            top: 12%;
+            font-size: 3.4rem
+        }
+
+        .b2 {
+            width: 140px;
+            height: 130px;
+            right: 24%;
+            bottom: 8%;
+            font-size: 2.2rem;
+            border-radius: 50% 50% 8px 50%
+        }
+
+        .b3 {
+            width: 100px;
+            height: 92px;
+            right: 2%;
+            bottom: 14%;
+            font-size: 1.6rem
+        }
+
+        .strip {
+            margin-top: -3.2rem;
+            position: relative;
+            z-index: 2;
+            padding: 0
+        }
+
+        .strip ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem
+        }
+
+        .strip li {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .08)
+        }
+
+        .strip p {
+            margin: 0;
+            font-size: .92rem
+        }
+
+        .ico {
+            font-size: 1.8rem;
+            display: block;
+            margin-bottom: .4rem
+        }
+
+        .two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3.5rem;
+            align-items: center
+        }
+
+        .visual {
+            position: relative;
+            min-height: 380px;
+            border-radius: 14px;
+            background: linear-gradient(160deg, var(--pri), var(--dark));
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+            color: #fff
+        }
+
+        .visual .big {
+            font-family: Fraunces, serif;
+            font-size: 7rem;
+            font-weight: 700;
+            opacity: .9
+        }
+
+        .visual span.t {
+            position: absolute;
+            font-weight: 600;
+            background: rgba(255, 255, 255, .14);
+            padding: .35rem .8rem;
+            border-radius: 99px;
+            font-size: .85rem
+        }
+
+        blockquote {
+            margin: 1.4rem 0;
+            padding: 1rem 1.3rem;
+            border-left: 4px solid var(--acc);
+            background: var(--card);
+            border-radius: 0 8px 8px 0;
+            color: var(--mute);
+            font-style: italic
+        }
+
+        blockquote b {
+            display: block;
+            font-style: normal;
+            color: var(--ink);
+            margin-top: .4rem
+        }
+
+        .head {
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto 2.6rem
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem
+        }
+
+        .tile {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 1.6rem;
+            transition: transform .2s, box-shadow .2s
+        }
+
+        .tile:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, .1)
+        }
+
+        .tile .ico {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            background: var(--alt);
+            display: grid;
+            place-items: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem
+        }
+
+        .tile p {
+            margin: 0;
+            font-size: .95rem
+        }
+
+        .langs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .6rem;
+            justify-content: center;
+            margin-top: 1.5rem
+        }
+
+        .langs span {
+            background: var(--card);
+            border: 1px solid var(--line);
+            padding: .45rem 1rem;
+            border-radius: 99px;
+            font-size: .9rem;
+            font-weight: 500
+        }
+
+        .rev {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.2rem
+        }
+
+        .rev figure {
+            margin: 0;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 1.8rem
+        }
+
+        .stars {
+            color: var(--acc);
+            letter-spacing: 3px;
+            margin-bottom: .6rem
+        }
+
+        figcaption {
+            display: flex;
+            gap: .8rem;
+            align-items: center;
+            font-size: .9rem;
+            color: var(--mute)
+        }
+
+        figcaption b {
+            display: block;
+            color: var(--ink)
+        }
+
+        .av {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--pri);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-weight: 600
+        }
+
+        .cta {
+            background: var(--dark);
+            color: #fff
+        }
+
+        .cta p {
+            color: #a9c4c8
+        }
+
+        .cta .eyebrow {
+            color: var(--acc)
+        }
+
+        form {
+            display: grid;
+            gap: .9rem
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            font: inherit;
+            padding: .8rem 1rem;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, .22);
+            background: rgba(255, 255, 255, .08);
+            color: #fff
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #8fb0b6
+        }
+
+        #ok {
+            color: var(--acc);
+            font-weight: 600;
+            min-height: 1.4em;
+            margin: 0
+        }
+
+        footer {
+            background: #07131a;
+            color: #a9bcc2;
+            padding: 3.5rem 0 1.5rem;
+            font-size: .92rem
+        }
+
+        footer .cols {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.4fr;
+            gap: 2rem
+        }
+
+        footer h4 {
+            color: #fff;
+            margin: 0 0 .8rem;
+            font-size: 1rem
+        }
+
+        footer ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: .4rem
+        }
+
+        footer a:hover {
+            color: #fff
+        }
+
+        footer .logo {
+            color: #fff;
+            margin-bottom: .8rem
+        }
+
+        .copy {
+            border-top: 1px solid #1a2d36;
+            margin-top: 2rem;
+            padding-top: 1.2rem;
+            text-align: center;
+            font-size: .85rem
+        }
+
+        #lang {
+            background: var(--alt);
+            border: 1px solid var(--line);
+            color: var(--ink);
+            height: 40px;
+            border-radius: 6px;
+            padding: 0 .5rem;
+            font: inherit;
+            font-size: .9rem;
+            cursor: pointer
+        }
+
+        [dir=rtl] blockquote {
+            border-left: 0;
+            border-right: 4px solid var(--acc);
+            border-radius: 8px 0 0 8px
+        }
+
+        [dir=rtl] body,
+        [dir=rtl] h1,
+        [dir=rtl] h2,
+        [dir=rtl] h3 {
+            font-family: "Segoe UI", Tahoma, system-ui, sans-serif
+        }
+
+        @media (max-width:860px) {
+            #burger {
+                display: block
+            }
+
+            nav ul {
+                display: none;
+                position: absolute;
+                top: calc(72px + env(safe-area-inset-top, 0px));
+                left: 0;
+                right: 0;
+                background: var(--bg);
+                flex-direction: column;
+                padding: 1.2rem;
+                border-bottom: 1px solid var(--line);
+                gap: 1rem
+            }
+
+            nav ul.open {
+                display: flex
+            }
+
+            .tools .btn {
+                display: none
+            }
+
+            .strip ul,
+            .grid,
+            .rev,
+            .two,
+            footer .cols {
+                grid-template-columns: 1fr
+            }
+
+            .strip ul {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .bubble {
+                opacity: .5
+            }
+
+            .b1 {
+                width: 130px;
+                height: 120px;
+                font-size: 2rem
+            }
+
+            .visual {
+                min-height: 260px
+            }
+        }
+
+        @media (max-width:520px) {
+            .strip ul {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            * {
+                transition: none !important;
+                scroll-behavior: auto !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="tls" viewBox="6 8 88 76">
+            <ellipse cx="48.8" cy="36.3" rx="34.5" ry="25.7" fill="#be452b" />
+            <ellipse cx="48.8" cy="62.8" rx="27" ry="17.4" fill="#4a8f7c" />
+            <path d="M9 60.8H91" stroke="#e5c48a" stroke-width="1.5" stroke-linecap="round"
+                stroke-dasharray="3.4 2.6" />
+            <g fill="#fff" stroke="#e5c48a" stroke-width="1">
+                <circle cx="37.4" cy="60.8" r="4.6" />
+                <circle cx="48.8" cy="60.8" r="4.6" />
+                <circle cx="60.5" cy="60.8" r="4.6" />
+            </g>
+            <g font-family="Georgia,serif" font-weight="700" font-size="6" text-anchor="middle" fill="#1c1c1c"><text
+                    x="37.4" y="63">T</text><text x="48.8" y="63">L</text><text x="60.5" y="63">S</text></g>
+        </symbol>
+    </svg>
+    <header>
+        <div class="wrap nav">
+            <a class="logo" href="#top"><svg class="lg" role="img" aria-label="TLS logo">
+                    <use href="#tls" />
+                </svg>Terrisec</a>
+            <nav aria-label="Main">
+                <ul id="menu">
+                    <li><a href="#top">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="tools"><a class="btn" href="#contact">Get a Quote</a><select id="lang" aria-label="Language">
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                    <option value="fr">Français</option>
+                    <option value="pt">Português</option>
+                    <option value="ar">العربية</option>
+                    <option value="zh">中文</option>
+                    <option value="ne">नेपाली</option>
+                    <option value="ru">Русский</option>
+                    <option value="so">Soomaali</option>
+                    <option value="vi">Tiếng Việt</option>
+                </select><button id="theme" aria-label="Toggle dark mode">☾</button><button id="burger"
+                    aria-label="Menu">☰</button></div>
+        </div>
+    </header>
+
+    <main id="top">
+        <div class="hero">
+            <div class="wrap">
+                <span class="eyebrow">Terrisec Language Solution</span>
+                <h1>Every language.<br>One clear message.</h1>
+                <p>Certified interpreters and translators for business, legal, medical and community needs, delivered
+                    accurately, confidentially and on time.</p>
+                <div class="row"><a class="btn" href="#contact">Request a Quote</a><a class="btn ghost"
+                        href="#services">Our Services</a></div>
+            </div>
+            <div class="bubble b1" aria-hidden="true">Hello</div>
+            <div class="bubble b2" aria-hidden="true">你好</div>
+            <div class="bubble b3" aria-hidden="true">Hola</div>
+        </div>
+
+        <section class="strip">
+            <div class="wrap">
+                <ul>
+                    <li><span class="ico">🎙️</span>
+                        <h3>Interpretation</h3>
+                        <p>On-site, phone and video interpreting.</p>
+                    </li>
+                    <li><span class="ico">📄</span>
+                        <h3>Translation</h3>
+                        <p>Documents, websites and media.</p>
+                    </li>
+                    <li><span class="ico">⚖️</span>
+                        <h3>Legal &amp; Medical</h3>
+                        <p>Certified, specialist linguists.</p>
+                    </li>
+                    <li><span class="ico">🌍</span>
+                        <h3>Localization</h3>
+                        <p>Content adapted to each culture.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="wrap two">
+                <div class="visual" aria-hidden="true">
+                    <div class="big">A ⇄ 文</div><span class="t" style="top:12%;left:8%">Français</span><span class="t"
+                        style="bottom:14%;left:14%">Español</span><span class="t"
+                        style="top:20%;right:8%">العربية</span><span class="t"
+                        style="bottom:10%;right:10%">Kiswahili</span>
+                </div>
+                <div>
+                    <span class="eyebrow">About Us</span>
+                    <h2>Language is how trust gets built</h2>
+                    <p>Terrisec Language Solution connects people, organizations and institutions across language
+                        barriers. Our vetted linguists combine native fluency with subject expertise, so your message
+                        keeps its meaning, tone and intent.</p>
+                    <p>From a courtroom hearing to a product launch, we match each project with the right specialist and
+                        back every deliverable with a second-linguist quality review.</p>
+                    <blockquote>“We don’t just swap words. We make sure people truly understand each other.”<b>Founder,
+                            Mukajimuenyi</b></blockquote>
+                    <a class="btn" href="#contact">Work With Us</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="alt">
+            <div class="wrap">
+                <div class="head"><span class="eyebrow">What We Do</span>
+                    <h2>Language services built around you</h2>
+                    <p>Choose a single service or a full multilingual program.</p>
+                </div>
+                <div class="grid">
+                    <div class="tile"><span class="ico">🧑‍🤝‍🧑</span>
+                        <h3>Consecutive Interpreting</h3>
+                        <p>Ideal for meetings, interviews, appointments and negotiations.</p>
+                    </div>
+                    <div class="tile"><span class="ico">🎧</span>
+                        <h3>Simultaneous Interpreting</h3>
+                        <p>Real-time interpreting for conferences, with equipment and booth support.</p>
+                    </div>
+                    <div class="tile"><span class="ico">📞</span>
+                        <h3>Phone &amp; Video Interpreting</h3>
+                        <p>On-demand remote access to interpreters, any hour, any day.</p>
+                    </div>
+                    <div class="tile"><span class="ico">📑</span>
+                        <h3>Document Translation</h3>
+                        <p>Contracts, certificates, reports and manuals, with certified options.</p>
+                    </div>
+                    <div class="tile"><span class="ico">💻</span>
+                        <h3>Website &amp; Software</h3>
+                        <p>Localized UI, apps and e-commerce content that reads natively.</p>
+                    </div>
+                    <div class="tile"><span class="ico">🎬</span>
+                        <h3>Subtitling &amp; Transcription</h3>
+                        <p>Accurate captions, transcripts and voice-over scripts.</p>
+                    </div>
+                </div>
+                <div class="langs" aria-label="Languages">
+                    <span>English</span><span>Spanish</span><span>French</span><span>Arabic</span><span>Mandarin</span><span>Portuguese</span><span>Russian</span><span>Swahili</span><span>Hindi</span><span>German</span><span>+
+                        70 more</span></div>
+            </div>
+        </section>
+
+        <section id="reviews">
+            <div class="wrap">
+                <div class="head"><span class="eyebrow">Our Reviews</span>
+                    <h2>Words from our clients</h2>
+                    <p>Sample testimonials. Replace with real client feedback.</p>
+                </div>
+                <div class="rev">
+                    <figure>
+                        <div class="stars" aria-label="5 stars">★★★★★</div>
+                        <p>Our interpreter arrived prepared, stayed neutral and kept every detail intact. Our
+                            international board meeting ran without a single misunderstanding.</p>
+                        <figcaption><span class="av">AM</span><span><b>Amina M.</b>Operations Director</span>
+                        </figcaption>
+                    </figure>
+                    <figure>
+                        <div class="stars" aria-label="5 stars">★★★★★</div>
+                        <p>Fast, precise certified translations for our immigration filings. The team answered every
+                            question and delivered a day early.</p>
+                        <figcaption><span class="av">DL</span><span><b>Daniel L.</b>Attorney</span></figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="cta">
+            <div class="wrap two">
+                <div><span class="eyebrow">Contact Us</span>
+                    <h2>Let’s get your message across</h2>
+                    <p>Tell us your languages, timeline and format. We’ll reply with a clear quote, usually within one
+                        business day.</p>
+                </div>
+                <form id="f" action="https://formspree.io/f/xkjjzlav" method="POST">
+                    <input name="name" placeholder="Your name" required aria-label="Name">
+                    <input name="email" type="email" placeholder="Email address" required aria-label="Email">
+                    <select name="service" aria-label="Service">
+                        <option>Interpretation</option>
+                        <option>Translation</option>
+                        <option>Localization</option>
+                        <option>Other</option>
+                    </select>
+                    <textarea name="message" rows="4" placeholder="Languages, dates and project details"
+                        aria-label="Details"></textarea>
+                    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none"
+                        aria-hidden="true">
+                    <button class="btn" type="submit">Send Request</button>
+                    <p id="ok" role="status"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <div class="cols">
+                <div><a class="logo" href="#top"><svg class="lg" role="img" aria-label="TLS logo">
+                            <use href="#tls" />
+                        </svg>Terrisec</a>
+                    <p>Professional interpretation and translation that helps people understand each other.</p>
+                </div>
+                <div>
+                    <h4>Sitemap</h4>
+                    <ul>
+                        <li><a href="#top">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#reviews">Reviews</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#services">Interpretation</a></li>
+                        <li><a href="#services">Translation</a></li>
+                        <li><a href="#services">Localization</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>120 Paper Mill Rd, Lawrenceville, GA 30046</li>
+                        <li>(678) 693-3786</li>
+                        <li>contact@terrisec.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copy">© 2026 Terrisec Language Solution. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            var r = document.documentElement, b = document.getElementById('theme');
+            function dark() { return r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches }
+            function sync() { b.textContent = dark() ? '☀' : '☾' }
+            b.onclick = function () { r.dataset.theme = dark() ? 'light' : 'dark'; sync() }; sync();
+            var m = document.getElementById('menu');
+            document.getElementById('burger').onclick = function () { m.classList.toggle('open') };
+            m.onclick = function () { m.classList.remove('open') };
+            var fm = document.getElementById('f'), ok = document.getElementById('ok');
+            fm.onsubmit = function (e) {
+                e.preventDefault(); ok.textContent = tr('Sending…');
+                fetch(fm.action, { method: 'POST', body: new FormData(fm), headers: { 'Accept': 'application/json' } })
+                    .then(function (r) { if (r.ok) { ok.textContent = tr('Thank you! We’ll reply within one business day.'); fm.reset() } else { ok.textContent = tr('Sorry, something went wrong. Please email us directly.') } })
+                    .catch(function () { ok.textContent = tr('Sorry, something went wrong. Please email us directly.') })
+            };
+        })();
+    </script>
+    <script>
+        (function () {
+            var R = [["Home", "Inicio", "Accueil", "Início", "الرئيسية", "首页", "गृहपृष्ठ", "Главная", "Hoyga", "Trang chủ"],
+            ["About", "Nosotros", "À propos", "Sobre", "من نحن", "关于", "हाम्रोबारे", "О нас", "Nagu saabsan", "Giới thiệu"],
+            ["Services", "Servicios", "Services", "Serviços", "الخدمات", "服务", "सेवाहरू", "Услуги", "Adeegyada", "Dịch vụ"],
+            ["Reviews", "Opiniones", "Avis", "Avaliações", "آراء العملاء", "客户评价", "समीक्षाहरू", "Отзывы", "Faallooyinka", "Đánh giá"],
+            ["Contact", "Contacto", "Contact", "Contato", "اتصل بنا", "联系我们", "सम्पर्क", "Контакты", "Nala soo xiriir", "Liên hệ"],
+            ["Get a Quote", "Pedir presupuesto", "Demander un devis", "Solicitar orçamento", "احصل على عرض سعر", "获取报价", "मूल्य उद्धरण लिनुहोस्", "Получить расчёт", "Hel qiimeyn", "Nhận báo giá"],
+            ["Every language.", "Todos los idiomas.", "Toutes les langues.", "Todos os idiomas.", "كل اللغات.", "通晓各种语言。", "हरेक भाषा।", "Все языки.", "Af kasta.", "Mọi ngôn ngữ."],
+            ["One clear message.", "Un mensaje claro.", "Un message clair.", "Uma mensagem clara.", "رسالة واحدة واضحة.", "传达清晰一致的信息。", "एउटै स्पष्ट सन्देश।", "Одно понятное сообщение.", "Fariin kaliya oo cad.", "Một thông điệp rõ ràng."],
+            ["Certified interpreters and translators for business, legal, medical and community needs, delivered accurately, confidentially and on time.", "Intérpretes y traductores certificados para necesidades empresariales, legales, médicas y comunitarias, con precisión, confidencialidad y puntualidad.", "Interprètes et traducteurs certifiés pour vos besoins professionnels, juridiques, médicaux et communautaires, avec exactitude, confidentialité et ponctualité.", "Intérpretes e tradutores certificados para necessidades empresariais, jurídicas, médicas e comunitárias, com precisão, confidencialidade e pontualidade.", "مترجمون فوريون ومترجمون تحريريون معتمدون لاحتياجات الأعمال والقانون والطب والمجتمع، بدقة وسرية والتزام بالمواعيد.", "经认证的口译与笔译人员，为商务、法律、医疗和社区需求提供准确、保密、准时的语言服务。", "व्यवसाय, कानुनी, चिकित्सा र सामुदायिक आवश्यकताका लागि प्रमाणित दोभाषे र अनुवादकहरू, सही, गोप्य र समयमै सेवा सहित।", "Сертифицированные устные и письменные переводчики для бизнеса, юридических, медицинских и общественных задач — точно, конфиденциально и в срок.", "Turjumaanno afka ah iyo kuwa qoraalka ah oo la xaqiijiyey, oo loogu talagalay baahiyaha ganacsiga, sharciga, caafimaadka iyo bulshada, iyagoo si sax ah, sir ah oo waqtigeeda ah u shaqeeya.", "Thông dịch viên và biên dịch viên được chứng nhận cho nhu cầu kinh doanh, pháp lý, y tế và cộng đồng, chính xác, bảo mật và đúng hạn."],
+            ["Request a Quote", "Solicitar presupuesto", "Demander un devis", "Solicitar orçamento", "اطلب عرض سعر", "申请报价", "मूल्य उद्धरण अनुरोध गर्नुहोस्", "Запросить расчёт", "Codso qiimeyn", "Yêu cầu báo giá"],
+            ["Our Services", "Nuestros servicios", "Nos services", "Nossos serviços", "خدماتنا", "我们的服务", "हाम्रा सेवाहरू", "Наши услуги", "Adeegyadayada", "Dịch vụ của chúng tôi"],
+            ["Interpretation", "Interpretación", "Interprétation", "Interpretação", "الترجمة الفورية", "口译", "दोभाषे सेवा", "Устный перевод", "Turjumaadda afka ah", "Phiên dịch"],
+            ["Translation", "Traducción", "Traduction", "Tradução", "الترجمة التحريرية", "笔译", "अनुवाद", "Письменный перевод", "Turjumaadda qoraalka", "Biên dịch"],
+            ["Legal & Medical", "Legal y médico", "Juridique et médical", "Jurídico e médico", "قانوني وطبي", "法律与医疗", "कानुनी र चिकित्सा", "Юридический и медицинский", "Sharci iyo caafimaad", "Pháp lý và y tế"],
+            ["Localization", "Localización", "Localisation", "Localização", "التوطين", "本地化", "स्थानीयकरण", "Локализация", "Hagaajinta luqadda iyo dhaqanka", "Địa phương hóa"],
+            ["On-site, phone and video interpreting.", "Interpretación presencial, telefónica y por video.", "Interprétation sur place, par téléphone et par vidéo.", "Interpretação presencial, por telefone e por vídeo.", "ترجمة فورية حضورية وعبر الهاتف والفيديو.", "现场、电话和视频口译。", "प्रत्यक्ष उपस्थिति, फोन र भिडियो माध्यमबाट दोभाषे सेवा।", "Устный перевод на месте, по телефону и по видео.", "Turjumaad afka ah oo goobta lagu joogo, taleefan iyo muuqaal ah.", "Phiên dịch trực tiếp, qua điện thoại và video."],
+            ["Documents, websites and media.", "Documentos, sitios web y medios.", "Documents, sites web et médias.", "Documentos, sites e mídia.", "مستندات ومواقع إلكترونية ووسائط.", "文件、网站和媒体翻译。", "कागजात, वेबसाइट र मिडिया।", "Документы, сайты и медиа.", "Dukumeentiyo, mareego iyo warbaahin.", "Tài liệu, trang web và truyền thông."],
+            ["Certified, specialist linguists.", "Lingüistas especializados y certificados.", "Linguistes spécialisés et certifiés.", "Linguistas especializados e certificados.", "لغويون متخصصون ومعتمدون.", "经认证的专业语言人才。", "प्रमाणित, विशेषज्ञ भाषाविद्हरू।", "Сертифицированные лингвисты-специалисты.", "Khubarada luqadda ee la xaqiijiyey.", "Chuyên gia ngôn ngữ được chứng nhận."],
+            ["Content adapted to each culture.", "Contenido adaptado a cada cultura.", "Contenu adapté à chaque culture.", "Conteúdo adaptado a cada cultura.", "محتوى مُكيَّف لكل ثقافة.", "内容适应各地文化。", "प्रत्येक संस्कृतिअनुसार ढालिएको सामग्री।", "Контент, адаптированный к каждой культуре.", "Nuxur loogu habeeyey dhaqan kasta.", "Nội dung được điều chỉnh phù hợp với từng nền văn hóa."],
+            ["About Us", "Sobre nosotros", "À propos de nous", "Sobre nós", "عن الشركة", "关于我们", "हाम्रोबारे", "О компании", "Ku saabsan annaga", "Về chúng tôi"],
+            ["Language is how trust gets built", "El idioma es la base de la confianza", "La langue est le socle de la confiance", "O idioma é a base da confiança", "اللغة هي أساس الثقة", "语言是建立信任的基础", "भाषा नै विश्वास निर्माणको आधार हो", "Язык — основа доверия", "Luqaddu waa sida kalsoonida loo dhisto", "Ngôn ngữ là nền tảng của niềm tin"],
+            ["Terrisec Language Solution connects people, organizations and institutions across language barriers. Our vetted linguists combine native fluency with subject expertise, so your message keeps its meaning, tone and intent.", "Terrisec Language Solution conecta a personas, organizaciones e instituciones más allá de las barreras del idioma. Nuestros lingüistas, rigurosamente seleccionados, combinan fluidez nativa con experiencia en la materia, para que su mensaje conserve su significado, tono e intención.", "Terrisec Language Solution met en relation personnes, organisations et institutions au-delà des barrières linguistiques. Nos linguistes rigoureusement sélectionnés allient maîtrise native et expertise sectorielle, afin que votre message conserve son sens, son ton et son intention.", "A Terrisec Language Solution conecta pessoas, organizações e instituições além das barreiras linguísticas. Nossos linguistas, rigorosamente selecionados, unem fluência nativa e conhecimento especializado, para que sua mensagem mantenha significado, tom e intenção.", "تربط Terrisec Language Solution بين الأفراد والمؤسسات والهيئات عبر الحواجز اللغوية. يجمع لغويونا المنتقون بعناية بين الإتقان الأصلي والخبرة المتخصصة، لتحافظ رسالتك على معناها ونبرتها وقصدها.", "Terrisec Language Solution 帮助个人、机构和组织跨越语言障碍，顺畅沟通。我们严格筛选的语言专家兼具母语水平与专业领域知识，确保您的信息保持原有的含义、语气和意图。", "Terrisec Language Solution ले मानिस, संस्था र निकायहरूलाई भाषिक अवरोध पार गर्दै जोड्छ। हाम्रा सावधानीपूर्वक छानिएका भाषाविद्हरूले मातृभाषा-स्तरको दक्षता र विषयगत विशेषज्ञता जोड्छन्, ताकि तपाईंको सन्देशले अर्थ, लय र आशय कायम राखोस्।", "Terrisec Language Solution помогает людям, организациям и учреждениям преодолевать языковые барьеры. Наши тщательно отобранные лингвисты сочетают владение языком на уровне носителя с отраслевой экспертизой, чтобы ваше сообщение сохранило смысл, тон и намерение.", "Terrisec Language Solution waxay isku xidhaa dad, ururro iyo hay'ado iyadoo jebisa carqaladaha luqadda. Khubarada luqadda ee aan si taxadar leh u doorano waxay isku daraan afka hooyo iyo khibrad takhasus ah, si fariintaadu u haysato macnaheeda, hadalkeeda iyo ujeeddadeeda.", "Terrisec Language Solution kết nối con người, tổ chức và cơ quan vượt qua rào cản ngôn ngữ. Đội ngũ chuyên gia ngôn ngữ được tuyển chọn kỹ lưỡng của chúng tôi kết hợp trình độ bản ngữ với chuyên môn lĩnh vực, để thông điệp của bạn giữ nguyên ý nghĩa, sắc thái và mục đích."],
+            ["From a courtroom hearing to a product launch, we match each project with the right specialist and back every deliverable with a second-linguist quality review.", "Desde una audiencia judicial hasta el lanzamiento de un producto, asignamos a cada proyecto el especialista adecuado y respaldamos cada entrega con una revisión de calidad por un segundo lingüista.", "Du tribunal au lancement d’un produit, nous confions chaque projet au bon spécialiste et garantissons chaque livrable par une relecture qualité d’un second linguiste.", "De uma audiência judicial a um lançamento de produto, designamos o especialista certo para cada projeto e garantimos cada entrega com uma revisão de qualidade por um segundo linguista.", "من جلسات المحاكم إلى إطلاق المنتجات، نُسند كل مشروع إلى المتخصص المناسب، ونضمن كل عمل بمراجعة جودة من لغوي ثانٍ.", "从法庭庭审到产品发布，我们为每个项目匹配合适的专家，并由第二位语言专家对每份交付成果进行质量审校。", "अदालती सुनुवाइदेखि उत्पादन सुरुवातसम्म, हामी प्रत्येक परियोजनालाई उपयुक्त विशेषज्ञसँग जोड्छौं र प्रत्येक कार्यलाई दोस्रो भाषाविद्द्वारा गुणस्तर समीक्षा गरेर सुनिश्चित गर्छौं।", "От судебного заседания до запуска продукта: мы подбираем для каждого проекта подходящего специалиста и подтверждаем качество каждой работы проверкой второго лингвиста.", "Laga bilaabo maxkamad dhageysi ilaa soo saarista badeecad, mashruuc kasta waxaan u qoondaynaa khabiirka sida ugu haboon, shaqo kastana waxaan ku xaqiijinaa dib-u-eegis tayo oo ay sameeyaan khabiir luqadeed oo labaad.", "Từ phiên tòa đến buổi ra mắt sản phẩm, chúng tôi chọn chuyên gia phù hợp cho từng dự án và đảm bảo mọi sản phẩm bàn giao đều được chuyên gia ngôn ngữ thứ hai kiểm tra chất lượng."],
+            ["“We don’t just swap words. We make sure people truly understand each other.”", "“No solo cambiamos palabras. Nos aseguramos de que las personas realmente se entiendan.”", "“Nous ne nous contentons pas de changer les mots. Nous veillons à ce que les gens se comprennent vraiment.”", "“Não trocamos apenas palavras. Garantimos que as pessoas realmente se entendam.”", "«نحن لا نستبدل الكلمات فحسب، بل نضمن أن يفهم الناس بعضهم بعضاً حقاً.»", "“我们不只是转换文字，更确保人们真正理解彼此。”", "“हामी शब्द मात्र साट्दैनौं। मानिसहरूले एकअर्कालाई साँच्चै बुझून् भन्ने सुनिश्चित गर्छौं।”", "«Мы не просто заменяем слова. Мы делаем так, чтобы люди действительно понимали друг друга.»", "“Kelmedaha oo keliya ma beddelno. Waxaan hubinaa in dadku runtii is fahmaan.”", "“Chúng tôi không chỉ đổi từ ngữ. Chúng tôi đảm bảo mọi người thực sự hiểu nhau.”"],
+            ["Founder, Terrisec Language Solution", "Fundador(a), Terrisec Language Solution", "Fondateur(trice), Terrisec Language Solution", "Fundador(a), Terrisec Language Solution", "المؤسس، Terrisec Language Solution", "创始人，Terrisec Language Solution", "संस्थापक, Terrisec Language Solution", "Основатель, Terrisec Language Solution", "Aasaasaha, Terrisec Language Solution", "Người sáng lập, Terrisec Language Solution"],
+            ["Work With Us", "Trabaje con nosotros", "Travaillons ensemble", "Trabalhe conosco", "اعمل معنا", "与我们合作", "हामीसँग काम गर्नुहोस्", "Работайте с нами", "Nala shaqee", "Hợp tác cùng chúng tôi"],
+            ["What We Do", "Lo que hacemos", "Nos prestations", "O que fazemos", "ما نقدمه", "我们的业务", "हामी के गर्छौं", "Чем мы занимаемся", "Waxa aan qabanno", "Chúng tôi làm gì"],
+            ["Language services built around you", "Servicios lingüísticos a su medida", "Des services linguistiques sur mesure", "Serviços linguísticos sob medida para você", "خدمات لغوية مصممة خصيصاً لك", "为您量身定制的语言服务", "तपाईंका लागि बनाइएका भाषा सेवाहरू", "Языковые услуги, созданные для вас", "Adeegyo luqadeed oo adiga laguu habeeyey", "Dịch vụ ngôn ngữ được thiết kế riêng cho bạn"],
+            ["Choose a single service or a full multilingual program.", "Elija un solo servicio o un programa multilingüe completo.", "Choisissez un service ou un programme multilingue complet.", "Escolha um único serviço ou um programa multilíngue completo.", "اختر خدمة واحدة أو برنامجاً متعدد اللغات متكاملاً.", "可选择单项服务，也可选择完整的多语言方案。", "एउटा सेवा वा पूर्ण बहुभाषिक कार्यक्रम छान्नुहोस्।", "Выберите одну услугу или полную многоязычную программу.", "Dooro hal adeeg ama barnaamij buuxa oo luqado badan leh.", "Chọn một dịch vụ hoặc một chương trình đa ngôn ngữ trọn gói."],
+            ["Consecutive Interpreting", "Interpretación consecutiva", "Interprétation consécutive", "Interpretação consecutiva", "الترجمة الفورية التتابعية", "交替传译", "क्रमिक दोभाषे सेवा", "Последовательный перевод", "Turjumaad isku xigta", "Phiên dịch nối tiếp"],
+            ["Ideal for meetings, interviews, appointments and negotiations.", "Ideal para reuniones, entrevistas, citas y negociaciones.", "Idéale pour les réunions, entretiens, rendez-vous et négociations.", "Ideal para reuniões, entrevistas, consultas e negociações.", "مثالية للاجتماعات والمقابلات والمواعيد والمفاوضات.", "适用于会议、访谈、预约和谈判。", "बैठक, अन्तर्वार्ता, अपोइन्टमेन्ट र वार्ताका लागि उपयुक्त।", "Подходит для встреч, интервью, приёмов и переговоров.", "Ku habboon kulamada, wareysiyada, ballamaha iyo wada-xaajoodyada.", "Lý tưởng cho các cuộc họp, phỏng vấn, buổi hẹn và đàm phán."],
+            ["Simultaneous Interpreting", "Interpretación simultánea", "Interprétation simultanée", "Interpretação simultânea", "الترجمة الفورية المتزامنة", "同声传译", "एकसाथ (सिमल्टेनियस) दोभाषे सेवा", "Синхронный перевод", "Turjumaad isku-mar ah", "Phiên dịch song song"],
+            ["Real-time interpreting for conferences, with equipment and booth support.", "Interpretación en tiempo real para conferencias, con equipo y cabinas.", "Interprétation en temps réel pour conférences, avec matériel et cabines.", "Interpretação em tempo real para conferências, com equipamentos e cabines.", "ترجمة فورية آنية للمؤتمرات، مع المعدات وكبائن الترجمة.", "为会议提供实时口译，并配备设备和同传箱。", "सम्मेलनका लागि तत्काल दोभाषे सेवा, उपकरण र बुथ सहित।", "Перевод в реальном времени для конференций, с оборудованием и кабинами.", "Turjumaad waqtiga dhabta ah ee shirarka, oo leh qalab iyo qolal turjumaad.", "Phiên dịch thời gian thực cho hội nghị, kèm thiết bị và cabin dịch."],
+            ["Phone & Video Interpreting", "Interpretación telefónica y por video", "Interprétation par téléphone et vidéo", "Interpretação por telefone e vídeo", "الترجمة عبر الهاتف والفيديو", "电话与视频口译", "फोन र भिडियो दोभाषे सेवा", "Перевод по телефону и видео", "Turjumaad taleefan iyo muuqaal", "Phiên dịch qua điện thoại và video"],
+            ["On-demand remote access to interpreters, any hour, any day.", "Acceso remoto a intérpretes bajo demanda, a cualquier hora y cualquier día.", "Accès à distance à des interprètes à la demande, à toute heure, tous les jours.", "Acesso remoto a intérpretes sob demanda, a qualquer hora, todos os dias.", "وصول عن بُعد إلى المترجمين عند الطلب، في أي ساعة وأي يوم.", "随时远程联系口译员，全天候、全年无休。", "माग अनुसार जुनसुकै बेला, जुनसुकै दिन दोभाषेसँग टाढाबाट सम्पर्क।", "Удалённый доступ к переводчикам по запросу, в любое время и в любой день.", "La xiriir turjumaanno fogaan ah marka loo baahdo, saacad kasta, maalin kasta.", "Kết nối từ xa với thông dịch viên theo yêu cầu, mọi giờ, mọi ngày."],
+            ["Document Translation", "Traducción de documentos", "Traduction de documents", "Tradução de documentos", "ترجمة المستندات", "文件翻译", "कागजात अनुवाद", "Перевод документов", "Turjumaadda dukumeentiyada", "Dịch tài liệu"],
+            ["Contracts, certificates, reports and manuals, with certified options.", "Contratos, certificados, informes y manuales, con opciones certificadas.", "Contrats, certificats, rapports et manuels, avec options certifiées.", "Contratos, certidões, relatórios e manuais, com opções certificadas.", "عقود وشهادات وتقارير وأدلة، مع خيارات معتمدة.", "合同、证书、报告和手册，可提供认证翻译。", "सम्झौता, प्रमाणपत्र, प्रतिवेदन र पुस्तिका, प्रमाणित विकल्प सहित।", "Договоры, свидетельства, отчёты и руководства, в том числе с заверением.", "Qandaraasyo, shahaadooyin, warbixinno iyo buugaag hage, oo leh doorashooyin la xaqiijiyey.", "Hợp đồng, giấy chứng nhận, báo cáo và sổ tay, có tùy chọn dịch công chứng."],
+            ["Website & Software", "Sitios web y software", "Sites web et logiciels", "Sites e software", "المواقع والبرمجيات", "网站与软件", "वेबसाइट र सफ्टवेयर", "Сайты и программное обеспечение", "Mareegaha iyo software-ka", "Trang web và phần mềm"],
+            ["Localized UI, apps and e-commerce content that reads natively.", "Interfaces, aplicaciones y contenido de comercio electrónico localizados, con lectura natural.", "Interfaces, applications et contenus e-commerce localisés, naturels à la lecture.", "Interfaces, aplicativos e conteúdo de e-commerce localizados, com leitura natural.", "واجهات وتطبيقات ومحتوى تجارة إلكترونية مُوطَّن يُقرأ بطبيعية.", "本地化的界面、应用和电商内容，阅读自然流畅。", "स्थानीयकृत इन्टरफेस, एप र ई-कमर्स सामग्री, स्वाभाविक रूपमा पढ्न मिल्ने।", "Локализованные интерфейсы, приложения и контент для интернет-магазинов, читающийся естественно.", "Isku-xidhka isticmaalaha, abka iyo nuxurka ganacsiga onlayn ee loo habeeyey, oo si dabiici ah loo akhriyi karo.", "Giao diện, ứng dụng và nội dung thương mại điện tử được địa phương hóa, đọc tự nhiên."],
+            ["Subtitling & Transcription", "Subtitulado y transcripción", "Sous-titrage et transcription", "Legendagem e transcrição", "الترجمة المصاحبة والتفريغ النصي", "字幕与听写转录", "सबटाइटल र ट्रान्सक्रिप्सन", "Субтитры и расшифровка", "Qoraal-hoosaad iyo qoraal-u-rogid", "Phụ đề và gỡ băng"],
+            ["Accurate captions, transcripts and voice-over scripts.", "Subtítulos, transcripciones y guiones de locución precisos.", "Sous-titres, transcriptions et scripts de voix off précis.", "Legendas, transcrições e roteiros de locução precisos.", "ترجمات مصاحبة وتفريغ نصي ونصوص تعليق صوتي دقيقة.", "精准的字幕、文字转录和配音脚本。", "सही सबटाइटल, ट्रान्सक्रिप्ट र भ्वाइस-ओभर स्क्रिप्ट।", "Точные субтитры, расшифровки и сценарии закадрового голоса.", "Qoraal-hoosaad, qoraallo laga bedelay codka iyo qoraalo codka-dhaafka oo sax ah.", "Phụ đề, bản gỡ băng và kịch bản lồng tiếng chính xác."],
+            ["English", "Inglés", "Anglais", "Inglês", "الإنجليزية", "英语", "अङ्ग्रेजी", "Английский", "Ingiriisi", "Tiếng Anh"],
+            ["Spanish", "Español", "Espagnol", "Espanhol", "الإسبانية", "西班牙语", "स्पेनी", "Испанский", "Isbaanish", "Tiếng Tây Ban Nha"],
+            ["French", "Francés", "Français", "Francês", "الفرنسية", "法语", "फ्रेन्च", "Французский", "Faransiis", "Tiếng Pháp"],
+            ["Arabic", "Árabe", "Arabe", "Árabe", "العربية", "阿拉伯语", "अरबी", "Арабский", "Carabi", "Tiếng Ả Rập"],
+            ["Mandarin", "Mandarín", "Mandarin", "Mandarim", "الماندرين", "普通话", "मान्डारिन", "Китайский", "Mandarin", "Tiếng Quan Thoại"],
+            ["Portuguese", "Portugués", "Portugais", "Português", "البرتغالية", "葡萄牙语", "पोर्चुगिज", "Португальский", "Burtuqiis", "Tiếng Bồ Đào Nha"],
+            ["Russian", "Ruso", "Russe", "Russo", "الروسية", "俄语", "रुसी", "Русский", "Ruush", "Tiếng Nga"],
+            ["Swahili", "Suajili", "Swahili", "Suaíli", "السواحيلية", "斯瓦希里语", "स्वाहिली", "Суахили", "Sawaaxili", "Tiếng Swahili"],
+            ["Hindi", "Hindi", "Hindi", "Hindi", "الهندية", "印地语", "हिन्दी", "Хинди", "Hindi", "Tiếng Hindi"],
+            ["German", "Alemán", "Allemand", "Alemão", "الألمانية", "德语", "जर्मन", "Немецкий", "Jarmal", "Tiếng Đức"],
+            ["+ 70 more", "+ 70 más", "+ 70 autres", "+ 70 outros", "+ أكثر من 70", "+ 另有70多种", "+ ७० भन्दा बढी", "+ ещё более 70", "+ in ka badan 70", "+ hơn 70 ngôn ngữ khác"],
+            ["Our Reviews", "Nuestras opiniones", "Nos avis", "Nossas avaliações", "آراء عملائنا", "客户评价", "हाम्रा समीक्षाहरू", "Наши отзывы", "Faallooyinkayaga", "Đánh giá của khách hàng"],
+            ["Words from our clients", "Lo que dicen nuestros clientes", "Ce que disent nos clients", "O que dizem nossos clientes", "كلمات من عملائنا", "客户的心声", "हाम्रा ग्राहकका भनाइ", "Что говорят наши клиенты", "Waxa macaamiishayadu sheegaan", "Khách hàng nói gì về chúng tôi"],
+            ["Our interpreter arrived prepared, stayed neutral and kept every detail intact. Our international board meeting ran without a single misunderstanding.", "Nuestro intérprete llegó preparado, se mantuvo neutral y conservó cada detalle. Nuestra reunión internacional de la junta se desarrolló sin un solo malentendido.", "Notre interprète est arrivé préparé, est resté neutre et a conservé chaque détail. Notre conseil d’administration international s’est déroulé sans le moindre malentendu.", "Nosso intérprete chegou preparado, manteve a neutralidade e preservou cada detalhe. Nossa reunião internacional do conselho transcorreu sem um único mal-entendido.", "وصل مترجمنا مستعداً، والتزم الحياد، وحافظ على كل التفاصيل. سار اجتماع مجلس إدارتنا الدولي دون أي سوء فهم.", "我们的口译员准备充分、保持中立，并完整保留了每个细节。我们的国际董事会会议没有出现任何误解。", "हाम्रा दोभाषे तयारीसाथ आइपुगे, तटस्थ रहे र हरेक विवरण सुरक्षित राखे। हाम्रो अन्तर्राष्ट्रिय सञ्चालक समितिको बैठक एउटै गलतफहमीबिना सम्पन्न भयो।", "Наш переводчик пришёл подготовленным, сохранил нейтральность и передал каждую деталь. Наше международное заседание совета директоров прошло без единого недоразумения.", "Turjumaankayagu wuxuu yimid isagoo diyaarsan, dhexdhexaad ahaaday, wuxuuna ilaaliyey faahfaahin kasta. Shirkayaga guddida maamulka ee caalamiga ahi wuxuu dhacay iyadoo aan wax is-fahan la'aan ah dhicin.", "Thông dịch viên của chúng tôi đến chuẩn bị kỹ lưỡng, giữ thái độ trung lập và giữ nguyên mọi chi tiết. Cuộc họp hội đồng quản trị quốc tế của chúng tôi diễn ra mà không có bất kỳ hiểu lầm nào."],
+            ["Fast, precise certified translations for our immigration filings. The team answered every question and delivered a day early.", "Traducciones certificadas rápidas y precisas para nuestros trámites de inmigración. El equipo respondió todas las preguntas y entregó un día antes.", "Des traductions certifiées rapides et précises pour nos dossiers d’immigration. L’équipe a répondu à toutes nos questions et livré un jour en avance.", "Traduções certificadas rápidas e precisas para nossos processos de imigração. A equipe respondeu a todas as perguntas e entregou um dia antes.", "ترجمات معتمدة سريعة ودقيقة لملفات الهجرة لدينا. أجاب الفريق عن كل الأسئلة وسلّم قبل الموعد بيوم.", "为我们的移民申请提供快速、精准的认证翻译。团队解答了所有问题，并提前一天交付。", "हाम्रा अध्यागमन कागजातका लागि छिटो र सही प्रमाणित अनुवाद। टोलीले सबै प्रश्नको जवाफ दियो र एक दिन अगावै हस्तान्तरण गर्‍यो।", "Быстрые и точные заверенные переводы для наших иммиграционных документов. Команда ответила на все вопросы и сдала работу на день раньше.", "Turjumaado la xaqiijiyey oo degdeg ah oo sax ah oo loogu talagalay dukumeentiyada socdaalkayaga. Kooxdu su'aal kasta way ka jawaabtay, maalin ka hor ayeyna gaarsiisay.", "Bản dịch công chứng nhanh và chính xác cho hồ sơ nhập cư của chúng tôi. Đội ngũ đã giải đáp mọi câu hỏi và bàn giao sớm một ngày."],
+            ["Operations Director", "Director de Operaciones", "Directeur des opérations", "Diretor de Operações", "مدير العمليات", "运营总监", "सञ्चालन निर्देशक", "Операционный директор", "Agaasimaha Hawlgalka", "Giám đốc Vận hành"],
+            ["Attorney", "Abogado", "Avocat", "Advogado", "محامٍ", "律师", "अधिवक्ता", "Адвокат", "Qareen", "Luật sư"],
+            ["Contact Us", "Contáctenos", "Nous contacter", "Fale conosco", "تواصل معنا", "联系我们", "हामीलाई सम्पर्क गर्नुहोस्", "Свяжитесь с нами", "Nagala soo xiriir", "Liên hệ với chúng tôi"],
+            ["Let’s get your message across", "Hagamos llegar su mensaje", "Faisons passer votre message", "Vamos transmitir sua mensagem", "لنوصل رسالتك", "让您的信息准确传达", "तपाईंको सन्देश पुर्‍याऔं", "Донесём ваше сообщение", "Aan fariintaada gaarsiino", "Hãy để thông điệp của bạn đến đúng nơi"],
+            ["Tell us your languages, timeline and format. We’ll reply with a clear quote, usually within one business day.", "Cuéntenos sus idiomas, plazos y formato. Le responderemos con un presupuesto claro, normalmente en un día hábil.", "Indiquez-nous vos langues, délais et format. Nous vous répondrons avec un devis clair, généralement sous un jour ouvré.", "Informe seus idiomas, prazo e formato. Responderemos com um orçamento claro, geralmente em um dia útil.", "أخبرنا بلغاتك والجدول الزمني والصيغة. سنرد عليك بعرض سعر واضح، عادةً خلال يوم عمل واحد.", "请告诉我们您的语言、时间安排和格式要求。我们通常会在一个工作日内回复清晰的报价。", "आफ्ना भाषा, समयसीमा र ढाँचा बताउनुहोस्। हामी सामान्यतया एक कार्यदिनभित्र स्पष्ट मूल्य उद्धरणसहित जवाफ दिन्छौं।", "Расскажите о ваших языках, сроках и формате. Мы пришлём понятный расчёт, обычно в течение одного рабочего дня.", "Noo sheeg luqadahaaga, waqtiga iyo qaabka. Waxaan kuugu jawaabi doonaa qiimeyn cad, badanaaba hal maalin shaqo gudaheeda.", "Hãy cho chúng tôi biết ngôn ngữ, thời hạn và định dạng. Chúng tôi sẽ phản hồi bằng báo giá rõ ràng, thường trong vòng một ngày làm việc."],
+            ["Your name", "Su nombre", "Votre nom", "Seu nome", "اسمك", "您的姓名", "तपाईंको नाम", "Ваше имя", "Magacaaga", "Họ tên của bạn"],
+            ["Email address", "Correo electrónico", "Adresse e-mail", "Endereço de e-mail", "البريد الإلكتروني", "电子邮箱", "इमेल ठेगाना", "Адрес электронной почты", "Cinwaanka iimaylka", "Địa chỉ email"],
+            ["Languages, dates and project details", "Idiomas, fechas y detalles del proyecto", "Langues, dates et détails du projet", "Idiomas, datas e detalhes do projeto", "اللغات والتواريخ وتفاصيل المشروع", "语言、日期及项目详情", "भाषा, मितिहरू र परियोजनाको विवरण", "Языки, даты и детали проекта", "Luqadaha, taariikhaha iyo faahfaahinta mashruuca", "Ngôn ngữ, ngày tháng và chi tiết dự án"],
+            ["Other", "Otro", "Autre", "Outro", "أخرى", "其他", "अन्य", "Другое", "Kale", "Khác"],
+            ["Send Request", "Enviar solicitud", "Envoyer la demande", "Enviar solicitação", "إرسال الطلب", "提交申请", "अनुरोध पठाउनुहोस्", "Отправить заявку", "Dir codsiga", "Gửi yêu cầu"],
+            ["Professional interpretation and translation that helps people understand each other.", "Interpretación y traducción profesional que ayuda a las personas a entenderse.", "Interprétation et traduction professionnelles qui aident les gens à se comprendre.", "Interpretação e tradução profissionais que ajudam as pessoas a se entenderem.", "ترجمة فورية وتحريرية احترافية تساعد الناس على فهم بعضهم بعضاً.", "专业的口译与笔译服务，帮助人们彼此理解。", "मानिसहरूलाई एकअर्कालाई बुझ्न मद्दत गर्ने व्यावसायिक दोभाषे र अनुवाद सेवा।", "Профессиональный устный и письменный перевод, помогающий людям понимать друг друга.", "Turjumaad afka iyo qoraalka ah oo xirfad leh oo ka caawisa dadka inay is fahmaan.", "Dịch vụ phiên dịch và biên dịch chuyên nghiệp giúp mọi người hiểu nhau."],
+            ["Sitemap", "Mapa del sitio", "Plan du site", "Mapa do site", "خريطة الموقع", "网站地图", "साइटम्याप", "Карта сайта", "Khariidadda mareegta", "Sơ đồ trang web"],
+            ["© 2026 Terrisec Language Solution. All rights reserved.", "© 2026 Terrisec Language Solution. Todos los derechos reservados.", "© 2026 Terrisec Language Solution. Tous droits réservés.", "© 2026 Terrisec Language Solution. Todos os direitos reservados.", "© 2026 Terrisec Language Solution. جميع الحقوق محفوظة.", "© 2026 Terrisec Language Solution。保留所有权利。", "© 2026 Terrisec Language Solution। सर्वाधिकार सुरक्षित।", "© 2026 Terrisec Language Solution. Все права защищены.", "© 2026 Terrisec Language Solution. Xuquuqda oo dhan way dhowran tahay.", "© 2026 Terrisec Language Solution. Bảo lưu mọi quyền."],
+            ["Sending…", "Enviando…", "Envoi…", "Enviando…", "جارٍ الإرسال…", "发送中…", "पठाउँदै…", "Отправка…", "Waa la dirayaa…", "Đang gửi…"],
+            ["Thank you! We’ll reply within one business day.", "¡Gracias! Le responderemos en un día hábil.", "Merci ! Nous vous répondrons sous un jour ouvré.", "Obrigado! Responderemos em um dia útil.", "شكراً لك! سنرد خلال يوم عمل واحد.", "谢谢！我们将在一个工作日内回复您。", "धन्यवाद! हामी एक कार्यदिनभित्र जवाफ दिनेछौं।", "Спасибо! Мы ответим в течение одного рабочего дня.", "Mahadsanid! Waxaan kuugu jawaabi doonaa hal maalin shaqo gudaheeda.", "Cảm ơn bạn! Chúng tôi sẽ phản hồi trong vòng một ngày làm việc."],
+            ["Sorry, something went wrong. Please email us directly.", "Lo sentimos, algo salió mal. Escríbanos directamente por correo.", "Désolé, une erreur est survenue. Écrivez-nous directement par e-mail.", "Desculpe, algo deu errado. Envie-nos um e-mail diretamente.", "عذراً، حدث خطأ ما. يرجى مراسلتنا مباشرة عبر البريد الإلكتروني.", "抱歉，出现了问题。请直接给我们发送电子邮件。", "माफ गर्नुहोस्, केही गडबड भयो। कृपया हामीलाई सिधै इमेल गर्नुहोस्।", "Извините, что-то пошло не так. Напишите нам напрямую по электронной почте.", "Waan ka xunnahay, wax khalad ah ayaa dhacay. Fadlan si toos ah noogu soo dir iimayl.", "Xin lỗi, đã có lỗi xảy ra. Vui lòng gửi email trực tiếp cho chúng tôi."]];
+            var T = { es: {}, fr: {}, pt: {}, ar: {}, zh: {}, ne: {}, ru: {}, so: {}, vi: {} }, K = ['es', 'fr', 'pt', 'ar', 'zh', 'ne', 'ru', 'so', 'vi']; R.forEach(function (r) { K.forEach(function (k, i) { T[k][r[0]] = r[i + 1] }) });
+            var L = 'en', nodes = [], sel = document.getElementById('lang');
+            var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { var t = n.parentNode.nodeName; return (t === 'SCRIPT' || t === 'STYLE' || !n.nodeValue.trim()) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT } });
+            while (w.nextNode()) { w.currentNode._o = w.currentNode.nodeValue; nodes.push(w.currentNode) }
+            var ph = [].slice.call(document.querySelectorAll('[placeholder]'));
+            ph.forEach(function (e) { e._p = e.getAttribute('placeholder') });
+            window.tr = function (k) { return L === 'en' ? k : (T[L][k] || k) };
+            function apply(l) {
+                L = l;
+                nodes.forEach(function (n) { var k = n._o.trim(); n.nodeValue = n._o.replace(k, tr(k)) });
+                ph.forEach(function (e) { e.setAttribute('placeholder', tr(e._p)) });
+                document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr'; sel.value = l
+            }
+            sel.onchange = function () { apply(sel.value); try { localStorage.setItem('tls-lang', sel.value) } catch (e) { } };
+            var s = ''; try { s = localStorage.getItem('tls-lang') || '' } catch (e) { }
+            if (!s) { var b = (navigator.language || 'en').slice(0, 2); s = T[b] ? b : 'en' }
+            if (s !== 'en') apply(s); else sel.value = 'en';
+        })();
+    </script>
+</body>
+
+</html>
